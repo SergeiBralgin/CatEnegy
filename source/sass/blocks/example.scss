@@ -1,0 +1,253 @@
+.example {
+  background-color: #eaeaea;
+}
+
+.example__wrapper {
+  padding-top: 25px;
+  padding-bottom: 40px;
+}
+
+.example__title {
+  @include block-title;
+  margin: 0;
+  margin-bottom: 40px;
+}
+
+.example__description {
+  @include base-text;
+  margin: 0;
+  margin-bottom: 20px;
+}
+
+.example__list {
+  @include list-reset;
+  display: grid;
+  grid-template-columns: repeat(2, 124px);
+  gap: 32px;
+  margin-bottom: 34px;
+  text-align: center;
+}
+
+.example__item {
+  border: 1px solid #cdcdcd;
+  border-radius: 5%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  padding: 14px 20px 18px;
+}
+
+.example__item-value {
+  font-size: 24px;
+  line-height: 24px;
+  margin: 0;
+}
+
+.example__item-info {
+  font-family: $font-secondary;
+  font-size: 12px;
+  line-height: 100%;
+  color: $base-font-color;
+
+  margin: 0;
+  background-color: #eaeaea;
+  max-width: 77px;
+  position: absolute;
+  bottom: -14px;
+}
+
+.example__expenses {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+
+  margin: 0;
+  margin-bottom: 20px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.example__picture-image {
+  margin: 0 auto;
+}
+
+.example__slaider-container {
+  position: relative;
+}
+
+.example__slider-button span {
+  position: absolute;
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #ffffff;
+  border: 3px solid #666666;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &::after {
+    content: "";
+    border: 8px solid transparent;
+    border-left: 8px solid #666666;
+
+    position: absolute;
+    left: 50%;
+    transform: translateX(25%);
+  }
+
+  &::before {
+    content: "";
+    border: 8px solid transparent;
+    border-right: 8px solid #666666;
+    position: absolute;
+    right: 50%;
+    transform: translateX(-25%);
+  }
+}
+
+.example__slider-button {
+  border: none;
+  padding: 0;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 100%;
+  background-color: transparent;
+  cursor: pointer;
+
+  &::after {
+    content: "";
+    width: 4px;
+    height: 256px;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #666666;
+  }
+}
+
+@media (min-width: 768px) {
+  .example {
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 1) 57%, rgba(234, 234, 234, 1) 57%, rgba(234, 234, 234, 1) 100%);
+  }
+
+  .example__wrapper {
+    padding-top: 45px;
+    padding-bottom: 100px;
+  }
+
+  .example__list-wrapper {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 104px;
+  }
+
+  .example__description {
+    margin-bottom: 55px;
+  }
+
+  .example__list {
+    margin-bottom: 0;
+    margin-right: 167px;
+    grid-template-columns: repeat(2, 162px);
+  }
+
+  .example__item {
+    gap: 42px;
+    padding: 15px 29px 20px;
+  }
+
+  .example__item-value {
+    font-size: 30px;
+    line-height: 37px;
+  }
+
+  .example__item-info {
+    max-width: max-content;
+    background-color: #ffffff;
+    font-size: 14px;
+    line-height: 14px;
+    bottom: -5px;
+    padding: 0 9px;
+  }
+
+  .example__expenses {
+    margin: 0;
+    text-align: center;
+    font-size: 20px;
+    line-height: 20px;
+    max-width: 174px;
+  }
+
+  .example__expenses span {
+    display: block;
+    margin-top: 9px;
+  }
+
+  .example__picture-image {
+    width: 560px;
+    height: 512px;
+  }
+
+  .example__slider-button::after {
+    height: 512px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .example {
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 1) 22%, #f2f2f2 22%);
+  }
+
+  .example__wrapper {
+    padding-top: 0;
+    padding-bottom: 75px;
+    display: flex;
+  }
+
+  .example__title {
+    margin-bottom: 146px;
+  }
+
+  .example__description {
+    margin-bottom: 69px;
+  }
+
+  .example__wrapper-title {
+    display: flex;
+    flex-direction: column;
+    margin-right: 224px;
+  }
+
+  .example__list-wrapper {
+    margin: 0;
+    flex-direction: column;
+  }
+
+  .example__item-info {
+    background-color: $color-secondary;
+  }
+
+  .example__list {
+    margin-bottom: 60px;
+  }
+
+  .example__expenses {
+    max-width: 327px;
+    display: flex;
+  }
+
+  .example__expenses span {
+    margin-top: 0;
+    margin-left: 63px;
+  }
+}
